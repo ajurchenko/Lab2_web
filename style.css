@@ -1,0 +1,139 @@
+*{ margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+
+:root{
+  --blue:#31b8db;
+  --gray:#dfe6ec;
+  --card:#ffffff;
+  --shadow:0 12px 26px rgba(0,0,0,.14);
+}
+
+html, body{
+  height:100%;
+}
+
+body{
+  overflow:hidden; /* як на макеті — без прокрутки */
+}
+
+/* повний екран */
+.stage{
+  width:100vw;
+  height:100vh;
+  position:relative;
+
+  background: linear-gradient(
+    to bottom,
+    var(--blue) 0%,
+    var(--blue) 62%,
+    var(--gray) 62%,
+    var(--gray) 100%
+  );
+}
+
+/* заголовок*/
+.stage__title{
+  position:absolute;
+  top: 7vh;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align:center;
+  color:#fff;
+  font-weight:700;
+  line-height:1.15;
+  font-size: clamp(22px, 3.2vw, 44px);
+}
+
+/* плаваючі вікна*/
+.card{
+  position:absolute;
+  width: clamp(200px, 18vw, 260px);
+  height: clamp(210px, 22vh, 250px); /* додаємо висоту */
+  background: var(--card);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  text-align:center;
+  padding: 18px 16px 14px;
+  display:flex;                
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  z-index: 2;                   /* щоб було плаваюче вікно */
+}
+
+/* розкладка 1:1 */
+.card--strategy { left: 40vw; top: 50vh; transform: translate(-50%,-50%); }
+.card--results  { left: 40vw; top: 80vh; transform: translate(-50%,-50%); }
+
+.card--expertise{ left: 58vw; top: 40vh; transform: translate(-50%,-50%); }
+.card--support  { left: 58vw; top: 70vh; transform: translate(-50%,-50%); }
+/* іконка */
+.icon{
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--blue);
+  margin: 2px auto 12px;
+  display:grid;
+  place-items:center;
+}
+.icon svg{ width: 26px; height: 26px; }
+
+/* текст */
+.card h2{
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin: 6px 0 10px;
+  font-weight: 700;
+}
+.card p{
+  font-size: 11px;
+  color:#7a7a7a;
+  line-height:1.45;
+  font-style: italic;
+  margin: 0 0 12px;
+}
+.card a{
+  font-size: 10px;
+  letter-spacing: 2px;
+  color:#111;
+  text-decoration:none;
+  border-bottom: 1px solid #111;
+  padding-bottom:2px;
+}
+
+/* адаптивність */
+@media (max-width: 980px){
+  body{ overflow:auto; }
+
+  /* трохи менші картки */
+  .card{
+    width: clamp(180px, 34vw, 240px);
+    height: auto;              /* хай росте по контенту */
+    padding: 16px 14px 12px;
+  }
+
+  /* підтягуємо колонки ближче, але без наїзду */
+  .card--strategy { left: 34vw; top: 52vh; }
+  .card--results  { left: 34vw; top: 82vh; }
+
+  .card--expertise{ left: 66vw; top: 40vh; }
+  .card--support  { left: 66vw; top: 70vh; }
+}
+
+/* коли дуже вузько — робимо 2×2, щоб не накладалось */
+@media (max-width: 700px){
+  .stage{
+    height: 950px; /* щоб помістилося */
+  }
+
+  .card{
+    width: min(320px, 86vw);
+  }
+
+  .card--strategy { left: 50vw; top: 420px; }
+  .card--expertise{ left: 50vw; top: 660px; }
+  .card--results  { left: 50vw; top: 900px; }
+  .card--support  { left: 50vw; top: 1140px; }
+
+  .card{ transform: translate(-50%, -50%); }
+}
